@@ -1,0 +1,16 @@
+{
+  "name": "portware",
+  "version": "1.0.0",
+  "description": "A web proxy engine that runs in the browser",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && wrangler dev",
+    "deploy": "node build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
