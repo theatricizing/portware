@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/logo.svg" alt="Portware" width="300"></p>
 
 <p align="center">A web proxy engine that runs in the browser, meant to be an alternative to Scramjet or Ultraviolet.</p>
-<p align="center">Want to see portware in action? Check out a proxy that uses it, <a href="https://porthole.gallium.workers.dev/">Porthole</a>!</p>
+<p align="center">Portware is mainly developed for one proxy, <a href="https://porthole.gallium.workers.dev/">Porthole</a>.</p>
 
 ## What it does
 
