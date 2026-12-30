@@ -1,5 +1,5 @@
 // A small browser made with Portware: tabs, an address bar, back, forward and reload.
-import { createPortware } from './portware-client.js';
+import { createPortware, toAddress } from './portware-client.js';
 
 const $ = id => document.getElementById(id);
 let portware, active = null;
@@ -39,7 +39,8 @@ $('bar').onsubmit = e => {
   if (!text || !portware) return;
   $('address').blur();
   // words become a search, anything with a dot is an address
-  const address = /^https?:\/\//i.test(text) || /^[^\s]+\.[^\s]{2,}$/.test(text) ? text : 'https://duckduckgo.com/?q=' + encodeURIComponent(text);
+  let address = 'https://duckduckgo.com/?q=' + encodeURIComponent(text);
+  if (/^https?:\/\//i.test(text) || /^[^\s]+\.[^\s]{2,}$/.test(text)) try { address = toAddress(text); } catch {}
   active ? active.go(address) : open(address);
 };
 $('back').onclick = () => active.back();
